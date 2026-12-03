@@ -14,6 +14,8 @@
   "home.hint.drag": "Arrastra una carta para repartir",
   "home.hint.further": "Arrastra más lejos",
   "home.hint.release": "Suelta para repartir",
+  "home.hint.tap": "Toca aquí para repartir",
+  "home.hint.tapShuffle": "Toca aquí para barajar",
   "home.readHand": "Leer la tirada",
   "home.openIndex": "Abrir el índice",
   "home.chooseAnother": "Elegir otra tirada",

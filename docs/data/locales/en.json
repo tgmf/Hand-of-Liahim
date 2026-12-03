@@ -14,6 +14,8 @@
   "home.hint.drag": "Drag a card out to deal",
   "home.hint.further": "Drag further to deal",
   "home.hint.release": "Release to deal",
+  "home.hint.tap": "Tap here to deal",
+  "home.hint.tapShuffle": "Tap here to shuffle",
   "home.readHand": "Read the hand",
   "home.openIndex": "Open the index",
   "home.chooseAnother": "Choose another spread",

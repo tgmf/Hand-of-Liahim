@@ -578,6 +578,7 @@ if (document.documentElement.lang === 'ru') {
     pointer-events: none;
     transition: opacity 0.35s, transform 0.35s;
   }
+  #fan-home:not(.dealing) .fan-preview.tappable { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #fan-home.dealing .fan-preview { opacity: 0; transform: translateY(-0.667rem); }
   .fan-ring {
     position: absolute; inset: -0.556rem -0.667rem;
@@ -1504,7 +1505,7 @@ if (document.documentElement.lang === 'ru') {
     <!-- Mobile home: preview of the selected spread; the fan itself (#fan) and
          the "Read the hand" buttons (#deal-cta) are fixed, so they live on <body>. -->
     <div id="fan-home">
-      <div class="fan-preview">
+      <div class="fan-preview" id="fan-preview" onclick="fanTap()">
         <div class="fan-ring" id="fan-ring"></div>
         <p class="fan-hint" id="fan-hint"></p>
         <h2 class="fan-name" id="fan-name"></h2>
@@ -3598,11 +3599,14 @@ function fanPreview() {
 }
 
 function fanHint() {
-  const p = fanProg();
+  const p = fanProg(), s = FAN_SPREADS[fan.sel];
   document.getElementById('fan-hint').classList.toggle('big', fan.sel < 0);
   document.getElementById('fan').classList.toggle('pulse', fan.sel < 0);
+  document.getElementById('fan-preview').classList.toggle('tappable', fan.sel >= 0);
   document.getElementById('fan-hint').textContent =
-    t(p >= 1 ? (FAN_SPREADS[fan.sel].shuffle ? 'home.hint.shuffle' : 'home.hint.release') : p > 0 ? 'home.hint.further' : 'home.hint.drag');
+    t(p >= 1 ? (s.shuffle ? 'home.hint.shuffle' : 'home.hint.release')
+      : p > 0 ? 'home.hint.further'
+      : s ? (s.shuffle ? 'home.hint.tapShuffle' : 'home.hint.tap') : 'home.hint.drag');
   document.getElementById('fan-ring').style.opacity = p >= 1 ? 1 : p * .45;
 }
 
@@ -3675,6 +3679,13 @@ function fanUp(e) {
     fanLayout();
     fanHint();
   }
+}
+
+// Tapping the preview of the selected spread does the same as dragging its card out.
+function fanTap() {
+  if (fan.phase !== 'idle' || fan.sel < 0 || fan.busy || fan.st) return;
+  if (FAN_SPREADS[fan.sel].shuffle) deckShuffle();
+  else fanDeal(fan.sel);
 }
 
 // Deal spread i: backs fly from `src` (viewport px) to the spread's slots.
